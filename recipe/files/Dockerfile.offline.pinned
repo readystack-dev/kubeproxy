@@ -19,7 +19,7 @@
 
 # --- kube-proxy + kube-log-runner (/go-runner) ------------------------------------------------------------------------
 FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build
-ARG SOURCE_DATE_EPOCH=1795244554
+ARG SOURCE_DATE_EPOCH=1796206168
 WORKDIR /k8s
 COPY vendored/kubeproxy-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOPROXY=off
@@ -50,7 +50,7 @@ ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe . && \
     [ "$(go version /rs-probe | awk '{print $2}')" = go1.26.11 ]
 
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 # Offline apt: dpkg-install the vendored closure (CVE upgrades + runtime packages) with no network. Each pass installs
 # one more Pre-Depends level; fail closed unless every vendored package is installed at its vendored version. The
 # removed paths are wall-clock or host-derived (dpkg/apt logs, the ldconfig aux-cache). The installed apt,
@@ -85,7 +85,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
            /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, so it is frozen to SOURCE_DATE_EPOCH.
 # ARG, never ENV: an ENV would persist into the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1795244554
+ARG SOURCE_DATE_EPOCH=1796206168
 # kube (uid/gid 999) is the default user; kube-proxy owns nothing (its config and kubeconfig come from the ConfigMap).
 RUN groupadd -g 999 kube && useradd -r -u 999 -g kube -d /nonexistent -M -s /usr/sbin/nologin kube && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -102,7 +102,12 @@ ENTRYPOINT ["/go-runner"]
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="kube-proxy"
 LABEL org.opencontainers.image.description="kube-proxy v1.36.6 built from source for kubeadm clusters, with upstream's iptables/nftables userland from Ubuntu 24.04: non-root by default, root only where its DaemonSet sets it."
-LABEL org.opencontainers.image.source="https://github.com/kubernetes/kubernetes"
-LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r5"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/kubeproxy"
+LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r6"
 LABEL org.opencontainers.image.revision="1b2171b110bb2a2542e1322035c6583ec86eb976"
+LABEL readystack.upstream.source="https://github.com/kubernetes/kubernetes"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/kubeproxy"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/kubeproxy#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 # <<< readystack OCI labels

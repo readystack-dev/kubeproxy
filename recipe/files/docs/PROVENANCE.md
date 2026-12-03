@@ -1,4 +1,4 @@
-# Provenance — kube-proxy (`v1.36.6-CE-ubuntu24.04-r5`)
+# Provenance — kube-proxy (`v1.36.6-CE-ubuntu24.04-r6`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795244554` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796206168` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r5` — index digest `sha256:243fcd3e408964c837a9aabccd5c121be2af667bcd2c3c33d0e2fa60b244987d` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:10fd4b76e3a44002c77d6983893dc6caac9c127d47791b9cbe458dffe20dc319` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r6` — index digest `sha256:233c27ac631e23a5cf26ffe4368fe474a98e766403b07d6a5414cfdbd7a10146` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:a2308547164245147d35b1bd26448e05670d5d051877c15033287e4ff77cc323` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r5`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r6`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/kubeproxy/trail/v1.36.6-CE-ubuntu24.04-r5.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/kubeproxy/trail/v1.36.6-CE-ubuntu24.04-r6.
 
