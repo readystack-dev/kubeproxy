@@ -29,7 +29,7 @@
 # module and regenerates vendor/ exactly as upstream does for its own dependency bumps. The OpenTelemetry modules move
 # together, to the set kubernetes v1.37.1 pins (v1.44.0); the three etcd client modules move together, to the etcd
 # release this stack runs (v3.6.16).
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS kubernetesvendor
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS kubernetesvendor
 ENV GOTOOLCHAIN=local
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends jq >/dev/null && rm -rf /var/lib/apt/lists/*
 WORKDIR /k8s
