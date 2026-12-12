@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "kubeproxy",
-  "image": "readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r7",
+  "image": "readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r8",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/kubernetes/kubernetes",
     "ref": "v1.36.6",
     "commit": "1b2171b110bb2a2542e1322035c6583ec86eb976",
-    "source_date_epoch": 1796837107,
-    "source_date_epoch_provenance": "the time release v1.36.6-CE-ubuntu24.04-r7 was cut (2026-12-09T17:25:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1b2171b110bb, dated 2026-10-27T12:02:52Z (source.commit_epoch).",
+    "source_date_epoch": 1797071057,
+    "source_date_epoch_provenance": "the time release v1.36.6-CE-ubuntu24.04-r8 was cut (2026-12-12T10:24:17Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1b2171b110bb, dated 2026-10-27T12:02:52Z (source.commit_epoch).",
     "builder_image": "golang:1.26.12-bookworm",
     "go_version_required": "1.26.0",
     "vendor_committed": true,
@@ -39,7 +39,7 @@
     {
       "name": "kube-proxy",
       "main_pkg": "./cmd/kube-proxy",
-      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-09T17:25:07Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-09T17:25:07Z",
+      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-12T10:24:17Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-12T10:24:17Z",
       "out_path": "/usr/local/bin/kube-proxy",
       "verify_subcmd": "--version",
       "verify_contains": "Kubernetes @VERSION@"
@@ -47,7 +47,7 @@
     {
       "name": "kube-log-runner",
       "main_pkg": "./staging/src/k8s.io/component-base/logs/kube-log-runner",
-      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-09T17:25:07Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-09T17:25:07Z",
+      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-12T10:24:17Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-12T10:24:17Z",
       "out_path": "/go-runner",
       "_note": "upstream's server-image ENTRYPOINT (build/server-image/Dockerfile copies kube-log-runner to /go-runner); no --version flag"
     }

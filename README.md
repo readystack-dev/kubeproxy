@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fkubeproxy-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/kubeproxy) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/kubeproxy)](https://hub.docker.com/r/readystack/kubeproxy) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/kubeproxy) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fkubeproxy-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/kubeproxy) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/kubeproxy)](https://hub.docker.com/r/readystack/kubeproxy)
 
 # kube-proxy: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r7`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r8`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v1.36.6-CE-ubuntu24.04-r7](https://github.com/readystack-dev/kubeproxy/releases/tag/v1.36.6-CE-ubuntu24.04-r7)
-- Image: [`docker.io/readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/kubeproxy/tags), manifest digest `sha256:38dd772d529d5b8a61daf42707c8ad189428e41ab2e5f6f9f64f7353b5430a1d`
+- Release: [v1.36.6-CE-ubuntu24.04-r8](https://github.com/readystack-dev/kubeproxy/releases/tag/v1.36.6-CE-ubuntu24.04-r8)
+- Image: [`docker.io/readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r8`](https://hub.docker.com/r/readystack/kubeproxy/tags), manifest digest `sha256:bcbfd0b9fce2b94488315a9801e61386e211f38f58a3c5a23a793783d59993ab`
 - Product page: https://readystack.dev/products/kubeproxy
-- Source and build recipe: https://readystack.dev/products/kubeproxy/recipe
-- Build trail: https://readystack.dev/products/kubeproxy/trail/v1.36.6-CE-ubuntu24.04-r7
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=kubeproxy
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A web front end calls a database through a Kubernetes Service. ku
 
 From the upstream project's own description: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/, https://kubernetes.io/docs/concepts/overview/components/.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 99 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`999:999`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/kubeproxy.
-
 kube-proxy is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v1.36.6-CE-ubuntu24.04-r7 release](https://github.com/readystack-dev/kubeproxy/releases/tag/v1.36.6-CE-ubuntu24.04-r7): `ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r7.tar.gz` (506.1 MB), SHA-256 `9f1c9a8a7dfbf5be939583319caa4d94f7a6845def0387616c6352317cc7c2d2`.
+From the [v1.36.6-CE-ubuntu24.04-r8 release](https://github.com/readystack-dev/kubeproxy/releases/tag/v1.36.6-CE-ubuntu24.04-r8): `ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r8.tar.gz` (507.4 MB), SHA-256 `21f672b60820847b19f732e8f301bad4b944d1d9cee497b7ed86c0e8436fc3d1`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r7.rebuild.json.sigstore ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r7.rebuild.json
+  --bundle ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r8.rebuild.json.sigstore ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r8.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r7.tar.gz
-cd v1.36.6-CE-ubuntu24.04-r7
+tar -xpzf ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r8.tar.gz
+cd v1.36.6-CE-ubuntu24.04-r8
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r7.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-kubeproxy-v1.36.6-CE-ubuntu24.04-r8.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
