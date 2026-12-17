@@ -18,7 +18,7 @@
   ],
   "binaries_from_source": [
     {
-      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-12T10:24:17Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-12T10:24:17Z",
+      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-17T20:26:56Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-17T20:26:56Z",
       "main_pkg": "./cmd/kube-proxy",
       "name": "kube-proxy",
       "out_path": "/usr/local/bin/kube-proxy",
@@ -26,19 +26,19 @@
       "verify_subcmd": "--version"
     },
     {
-      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-12T10:24:17Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-12T10:24:17Z",
+      "ldflags": "-s -w -X k8s.io/client-go/pkg/version.gitVersion=@VERSION@ -X k8s.io/client-go/pkg/version.gitCommit=@COMMIT@ -X k8s.io/client-go/pkg/version.gitTreeState=clean -X k8s.io/client-go/pkg/version.gitMajor=1 -X k8s.io/client-go/pkg/version.gitMinor=36 -X k8s.io/client-go/pkg/version.buildDate=2026-12-17T20:26:56Z -X k8s.io/component-base/version.gitVersion=@VERSION@ -X k8s.io/component-base/version.gitCommit=@COMMIT@ -X k8s.io/component-base/version.gitTreeState=clean -X k8s.io/component-base/version.gitMajor=1 -X k8s.io/component-base/version.gitMinor=36 -X k8s.io/component-base/version.buildDate=2026-12-17T20:26:56Z",
       "main_pkg": "./staging/src/k8s.io/component-base/logs/kube-log-runner",
       "name": "kube-log-runner",
       "out_path": "/go-runner"
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1610,
+  "chain_id": 1683,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
-      "to": "v0.62.0",
-      "why": "v1.36.6 pins 0.56.0: 1 critical + 4 high fixable (CVE-2026-78663 critical, CVE-2026-78659/78660/78669/97032), fixed in 0.60.0 (Docker Scout fs:// on the binaries built without floors, 2026-10-28), the floor of r1; MVS resolved 0.61.0 there (the etcd v3.6.16 client modules require it). r2: 0.61.0 has GO-2026-6860 / CVE-2026-78661 (high) and GO-2026-6866 / CVE-2026-97045 (medium), both fixed in 0.62.0 (published 2026-10-27); ReadyStack's daily scan of the live v1.36.6-CE-ubuntu24.04-r1 (2026-11-08, scripts/scan-inventory.py: syft 1.54.1 + grype 0.120.1, DB 2026-11-07) found 0.61.0 in /usr/local/bin/kube-proxy. 0.62.0's go.mod requires x/crypto 0.58.0, x/sys 0.49.0, x/term 0.47.0 and x/text 0.43.0, the versions the floored tree already resolves, so no other module moves (go list -m all on v1.36.6's root module with r1's floors and with this one, Go 1.26.10, 2026-11-08: x/net is the only one of 292 modules that differs). Mirrored in product-kits/kubeproxy/build/Dockerfile.vendor's floors; the offline Dockerfiles fail unless the built binary links it."
+      "to": "v0.64.0",
+      "why": "GO-2026-7051, GO-2026-7052: golang.org/x/net v0.62.0 -> 0.64.0 (was v0.62.0)"
     },
     {
       "module": "golang.org/x/crypto",
@@ -114,7 +114,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -156,9 +156,9 @@
     "go_version_required": "1.26.0",
     "ref": "v1.36.6",
     "repo": "https://github.com/kubernetes/kubernetes",
-    "source_date_epoch": 1797071057,
+    "source_date_epoch": 1797539216,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.36.6-CE-ubuntu24.04-r8 was cut (2026-12-12T10:24:17Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1b2171b110bb, dated 2026-10-27T12:02:52Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.36.6-CE-ubuntu24.04-r9 was cut (2026-12-17T20:26:56Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1b2171b110bb, dated 2026-10-27T12:02:52Z (source.commit_epoch).",
     "vendor_committed": true
   },
   "version": "v1.36.6"
