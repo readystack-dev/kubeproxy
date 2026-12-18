@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:8c2a5e185e1103e612bd37c9fed804d1053380d4daf28a225442c2738a0b43da
-config_digest=sha256:27ad75a0b14ccdf2c1690991b9fa491acc0ddad5ffbfdf7f9fdcb618ced79539
-tag=readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r9
+image_manifest_digest=sha256:c845bb1ee26b1bcf052f5c8c7477aac2fc4a38fed11be973dcc075e1f73d6f79
+config_digest=sha256:09b0cf02436e56ee7466a9a148d1cd20bbc698926a6da544962f37047967519b
+tag=readystack/kubeproxy:v1.36.6-CE-ubuntu24.04-r10
 probe_port=10256
 probe_path=/
 probe_timeout=180
